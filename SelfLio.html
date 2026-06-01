@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سلف ساز لیو | selfisazlio</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0a0a0f;
+      --bg-card: #151522;
+      --bg-active: #1e1e2e;
+      --accent-red: #8b1e3f;
+      --accent-blue: #1e3a8a;
+      --accent-purple: #4b1d7a;
+      --accent-green: #00ff88;
+      --text-main: #e2e8f0;
+      --text-sub: #94a3b8;
+      --gold-matte: #d4af37;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Vazirmatn", sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+    }
+    .particles-bg, .ambient-lines { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-matte) 0%, transparent 70%);
+      animation: float 20s linear infinite;
+      box-shadow: 0 0 6px var(--gold-matte);
+    }
+    .particle:nth-child(1) { width: 2px; height: 2px; left: 12%; animation-duration: 25s; }
+    .particle:nth-child(2) { width: 3px; height: 3px; left: 25%; animation-duration: 30s; }
+    .particle:nth-child(3) { width: 2px; height: 2px; left: 40%; animation-duration: 20s; }
+    .particle:nth-child(4) { width: 2px; height: 2px; left: 60%; animation-duration: 28s; }
+    .particle:nth-child(5) { width: 3px; height: 3px; left: 75%; animation-duration: 26s; }
+    .particle:nth-child(6) { width: 2px; height: 2px; left: 85%; animation-duration: 32s; }
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) scale(1); opacity: 0; }
+    }
+    .ambient-lines { opacity: 0.06; }
+    .ambient-line {
+      position: absolute; height: 1.2px; border-radius: 1px;
+      animation: ambientSlide 25s linear infinite; backdrop-filter: blur(3px);
+    }
+    .ambient-line:nth-child(1) { top: 10%; width: 250%; left: -150%; background: linear-gradient(90deg, transparent, var(--accent-red), transparent); }
+    .ambient-line:nth-child(2) { top: 30%; width: 220%; left: -120%; background: linear-gradient(90deg, transparent, var(--accent-blue), transparent); animation-delay: 8s; }
+    .ambient-line:nth-child(3) { top: 50%; width: 240%; left: -130%; background: linear-gradient(90deg, transparent, var(--accent-purple), transparent); animation-delay: 16s; }
+    @keyframes ambientSlide {
+      0% { transform: translateX(-100%) scaleX(0.5); opacity: 0; }
+      5% { opacity: 0.4; }
+      95% { opacity: 0.4; }
+      100% { transform: translateX(100%) scaleX(0.5); opacity: 0; }
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      position: relative;
+      animation: headerFloat 6s ease-in-out infinite;
+    }
+    @keyframes headerFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .header-image {
+      width: 100px;
+      height: 100px;
+      border-radius: 18px;
+      margin: 0 auto 15px;
+      background: radial-gradient(ellipse at 50% 20%, rgba(212,175,55,0.15) 0%, transparent 50%), var(--bg-active);
+      border: 2px solid rgba(212,175,55,0.4);
+      box-shadow: 0 0 15px rgba(30,58,138,0.25), inset 0 0 10px rgba(0,0,0,0.5);
+      position: relative;
+      overflow: hidden;
+      animation: robotPulse 4s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .header-image:hover { transform: scale(1.05); }
+    @keyframes robotPulse {
+      0%, 100% { box-shadow: 0 0 15px rgba(30,58,138,0.25), inset 0 0 10px rgba(0,0,0,0.5); }
+      50% { box-shadow: 0 0 22px rgba(30,58,138,0.45), inset 0 0 14px rgba(0,0,0,0.6); }
+    }
+    .robot-head {
+      position: absolute; top: 10%; left: 50%;
+      transform: translateX(-50%);
+      width: 60px; height: 48px;
+      background: linear-gradient(135deg, #2a2a40, #1e1e2e);
+      border-radius: 55% 55% 50% 50%;
+      border: 2px solid rgba(212,175,55,0.7);
+      z-index: 4;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.4), 0 0 10px rgba(212,175,55,0.2);
+      transition: transform 0.2s;
+    }
+    .header-image:hover .robot-head { transform: translateX(-50%) rotate(2deg); }
+    .robot-antenna {
+      position: absolute; top: -8px; left: 50%;
+      transform: translateX(-50%);
+      width: 4px; height: 18px;
+      background: linear-gradient(to top, #d4af37, #f4e4bc);
+      border-radius: 2px;
+      animation: antennaVibrate 0.8s infinite ease-in-out alternate;
+    }
+    .robot-antenna::after {
+      content: '';
+      position: absolute; top: -5px; left: 50%;
+      transform: translateX(-50%);
+      width: 10px; height: 5px; background: radial-gradient(circle, #d4af37 20%, transparent 70%);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(212,175,55,0.8);
+    }
+    @keyframes antennaVibrate {
+      0% { transform: translateX(-50%) translateY(0); }
+      100% { transform: translateX(-50%) translateY(2px); }
+    }
+    .robot-eye {
+      position: absolute; top: 14%; width: 10px; height: 10px;
+      background: radial-gradient(circle, #00ff88 15%, #008844 35%, #004422 100%);
+      border-radius: 50%;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.3), 0 0 8px rgba(0,255,136,0.9);
+      animation: blink 3s infinite;
+      transition: all 0.3s;
+    }
+    .robot-eye.left { left: 18%; }
+    .robot-eye.right { right: 18%; }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.15); }
+    }
+    .header-image:hover .robot-eye { transform: scale(1.2); box-shadow: 0 0 12px rgba(0,255,136,1); }
+    .robot-body {
+      position: absolute; top: 55%; left: 50%;
+      transform: translateX(-50%);
+      width: 55px; height: 40px;
+      background: linear-gradient(180deg, #1e3a8a, #151522);
+      border-radius: 35px 35px 25px 25px;
+      border: 1.5px solid rgba(139,30,63,0.6);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.3), 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .robot-panel {
+      position: absolute; top: 10px; left: 50%;
+      transform: translateX(-50%);
+      width: 24px; height: 14px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.9), rgba(212,175,55,0.4));
+      border-radius: 8px;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.3), inset 0 -1px 2px rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold-matte), #f4e4bc);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 11px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .status-dot {
+      width: 7px; height: 7px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      box-shadow: 0 0 6px var(--accent-green);
+      animation: statusBlink 2s infinite;
+    }
+    @keyframes statusBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.2); }
+    }
+    .settings-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    .setting-card {
+      background: var(--bg-card);
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      overflow: hidden;
+      transition: 0.2s;
+    }
+    .setting-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(212,175,55,0.3);
+    }
+    .setting-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(0,0,0,0.2);
+      cursor: pointer;
+      user-select: none;
+    }
+    .setting-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .setting-icon {
+      font-size: 20px;
+      filter: drop-shadow(0 0 2px currentColor);
+    }
+    .setting-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+    .setting-arrow {
+      font-size: 16px;
+      color: var(--text-sub);
+      transition: transform 0.25s ease;
+    }
+    .setting-card.active .setting-arrow {
+      transform: rotate(180deg);
+    }
+    .setting-content {
+      display: none;
+      padding: 8px 12px 12px 12px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      background: rgba(0,0,0,0.1);
+    }
+    .setting-card.active .setting-content {
+      display: block;
+    }
+    .cmd-line {
+      display: block;
+      padding: 5px 8px;
+      margin: 4px 0;
+      background: rgba(255,255,255,0.02);
+      border-radius: 10px;
+      font-size: 12px;
+      font-family: monospace;
+      cursor: pointer;
+      transition: all 0.08s linear;
+      color: #cdd9ff;
+      border: 1px solid transparent;
+    }
+    .cmd-line:hover {
+      background: #2a2a3a;
+      border-color: var(--gold-matte);
+      color: white;
+      transform: translateX(3px);
+    }
+    .cmd-line:active {
+      transform: scale(0.98);
+      background: #1e2a3a;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 16px 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .protocol-line {
+      width: 70%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-red), var(--accent-blue), var(--accent-green), transparent);
+      margin: 12px auto 0;
+      animation: protocolScan 4s linear infinite;
+    }
+    @keyframes protocolScan {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    .protocol-text {
+      font-size: 9px;
+      color: var(--text-sub);
+      margin-top: 8px;
+    }
+    @media (max-width: 550px) {
+      .settings-container { grid-template-columns: 1fr; }
+      .cmd-line { font-size: 11px; padding: 4px 6px; }
+      .setting-icon { font-size: 18px; }
+      .setting-title { font-size: 13px; }
+    }
+    .click-effect {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid var(--gold-matte);
+      animation: ripple 0.6s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes ripple {
+      0% { width: 0; height: 0; opacity: 1; }
+      100% { width: 80px; height: 80px; opacity: 0; }
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e1e2ecc;
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-matte);
+      border-radius: 40px;
+      padding: 8px 20px;
+      color: #d4af37;
+      font-weight: 500;
+      z-index: 1000;
+      font-size: 13px;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+  </style>
+</head>
+<body>
+<div class="particles-bg" aria-hidden="true">
+  <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+  <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+</div>
+<div class="ambient-lines" aria-hidden="true">
+  <div class="ambient-line"></div><div class="ambient-line"></div><div class="ambient-line"></div>
+</div>
+
+<div class="container">
+  <div class="header">
+    <div class="header-image" id="robotHead">
+      <div class="robot-head">
+        <div class="robot-antenna"></div>
+        <div class="robot-eye left"></div>
+        <div class="robot-eye right"></div>
+      </div>
+      <div class="robot-body"></div>
+    </div>
+    <h1>سلف ساز لیو | selfisazlio</h1>
+    <div class="subtitle"><div class="status-dot"></div><span>کلیک روی هر دستور → کپی در کلیپ‌بورد</span></div>
+  </div>
+
+  <div class="settings-container">
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">📢</span><span class="setting-title">تبچی</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="تبچی روشن">تبچی روشن</div><div class="cmd-line" data-cmd="تبچی خاموش">تبچی خاموش</div><div class="cmd-line" data-cmd="بنر [ثانیه] کپی">بنر [ثانیه] کپی</div><div class="cmd-line" data-cmd="بنر [ثانیه] فوروارد">بنر [ثانیه] فوروارد</div><div class="cmd-line" data-cmd="پاک کردن بنر [ID]">پاک کردن بنر [ID]</div><div class="cmd-line" data-cmd="لیست بنر">لیست بنرها</div><div class="cmd-line" data-cmd="پاکسازی بنر چت">پاکسازی بنر چت</div><div class="cmd-line" data-cmd="پاکسازی کل تبچی">پاکسازی کل تبچی</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">🎨</span><span class="setting-title">افکت متن</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="افکت متن روشن">افکت متن روشن</div><div class="cmd-line" data-cmd="افکت متن خاموش">افکت متن خاموش</div><div class="cmd-line" data-cmd="نوع افکت بولد">نوع افکت بولد</div><div class="cmd-line" data-cmd="نوع افکت ایتالیک">نوع افکت ایتالیک</div><div class="cmd-line" data-cmd="نوع افکت زیرخط">نوع افکت زیرخط</div><div class="cmd-line" data-cmd="نوع افکت خط خورده">نوع افکت خط خورده</div><div class="cmd-line" data-cmd="نوع افکت نقل قول">نوع افکت نقل قول</div><div class="cmd-line" data-cmd="نوع افکت اسپویلر">نوع افکت اسپویلر</div><div class="cmd-line" data-cmd="نوع افکت تدریجی">نوع افکت تدریجی</div><div class="cmd-line" data-cmd="نوع افکت تایپ">نوع افکت تایپ</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">🕒</span><span class="setting-title">ساعت خودکار</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="ساعت نام روشن">ساعت نام روشن</div><div class="cmd-line" data-cmd="ساعت نام خاموش">ساعت نام خاموش</div><div class="cmd-line" data-cmd="ساعت بیو روشن">ساعت بیو روشن</div><div class="cmd-line" data-cmd="ساعت بیو خاموش">ساعت بیو خاموش</div><div class="cmd-line" data-cmd="فونت ساعت [عدد/Random]">فونت ساعت [عدد/Random]</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">🤖</span><span class="setting-title">منشی</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="منشی روشن">منشی روشن</div><div class="cmd-line" data-cmd="منشی خاموش">منشی خاموش</div><div class="cmd-line" data-cmd="متن منشی [متن]">متن منشی [متن]</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">👀</span><span class="setting-title">سین خودکار</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="سین خودکار روشن">سین خودکار روشن</div><div class="cmd-line" data-cmd="سین خودکار خاموش">سین خودکار خاموش</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">😀</span><span class="setting-title">ری‌اکشن خودکار</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="ریکت روشن">ریکت روشن</div><div class="cmd-line" data-cmd="ریکت خاموش">ریکت خاموش</div><div class="cmd-line" data-cmd="ریکت [emoji]">ریکت [emoji]</div><div class="cmd-line" data-cmd="حذف ریکت">حذف ریکت</div><div class="cmd-line" data-cmd="لیست ریکت">لیست ریکت</div><div class="cmd-line" data-cmd="پاکسازی لیست ریکت">پاکسازی لیست ریکت</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">💞</span><span class="setting-title">دوستان</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="تنظیم دوست">تنظیم دوست</div><div class="cmd-line" data-cmd="حذف دوست">حذف دوست</div><div class="cmd-line" data-cmd="لیست دوست">لیست دوست</div><div class="cmd-line" data-cmd="پاکسازی لیست دوست">پاکسازی لیست دوست</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">☠️</span><span class="setting-title">دشمنان</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="تنظیم دشمن">تنظیم دشمن</div><div class="cmd-line" data-cmd="حذف دشمن">حذف دشمن</div><div class="cmd-line" data-cmd="لیست دشمن">لیست دشمن</div><div class="cmd-line" data-cmd="پاکسازی لیست دشمن">پاکسازی لیست دشمن</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">🔒</span><span class="setting-title">قفل پیوی</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="قفل پیوی روشن">قفل پیوی روشن</div><div class="cmd-line" data-cmd="قفل پیوی خاموش">قفل پیوی خاموش</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">🚫</span><span class="setting-title">فیلتر کلمات</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="فیلتر کلمات روشن">فیلتر کلمات روشن</div><div class="cmd-line" data-cmd="فیلتر کلمات خاموش">فیلتر کلمات خاموش</div><div class="cmd-line" data-cmd="فیلتر کلمه [کلمه]">فیلتر کلمه [کلمه]</div><div class="cmd-line" data-cmd="حذف فیلتر [کلمه]">حذف فیلتر [کلمه]</div><div class="cmd-line" data-cmd="لیست فیلتر">لیست فیلتر</div><div class="cmd-line" data-cmd="پاکسازی کلمات فیلتر">پاکسازی کلمات فیلتر</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">💾</span><span class="setting-title">ذخیره خودکار</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="ذخیره حذف روشن">ذخیره حذف روشن</div><div class="cmd-line" data-cmd="ذخیره حذف خاموش">ذخیره حذف خاموش</div><div class="cmd-line" data-cmd="ذخیره ویرایش روشن">ذخیره ویرایش روشن</div><div class="cmd-line" data-cmd="ذخیره ویرایش خاموش">ذخیره ویرایش خاموش</div><div class="cmd-line" data-cmd="ذخیره تایمی روشن">ذخیره تایمی روشن</div><div class="cmd-line" data-cmd="ذخیره تایمی خاموش">ذخیره تایمی خاموش</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">📡</span><span class="setting-title">پینگ</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="پینگ">پینگ</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">🕶️</span><span class="setting-title">کپی پروفایل</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="کپی پروفایل">کپی پروفایل (ریپلای)</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">🚫</span><span class="setting-title">بلاک</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="بلاک">بلاک (ریپلای)</div><div class="cmd-line" data-cmd="انبلاک">انبلاک (ریپلای)</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">📢</span><span class="setting-title">اسپم</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="اسپم [تعداد] [متن]">اسپم [تعداد] [متن]</div><div class="cmd-line" data-cmd="اسپم سریع [تعداد] [متن]">اسپم سریع [تعداد] [متن]</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">🅰️</span><span class="setting-title">فونت متن</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="فونت [متن]">فونت [متن]</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">🖼️</span><span class="setting-title">ساخت لوگو</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="لوگو [اسم] [طرح]">لوگو [اسم] [طرح]</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">💰</span><span class="setting-title">انتقال الماس</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="انتقال [مبلغ] [گیرنده]">انتقال [مبلغ] [گیرنده]</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">⬇️</span><span class="setting-title">دانلود از کانال</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="دانلود [لینک پست]">دانلود [لینک پست]</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">🎲</span><span class="setting-title">بازی‌ها</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="تاس [1-6]">تاس [1-6]</div><div class="cmd-line" data-cmd="دارت">دارت</div><div class="cmd-line" data-cmd="بولینگ">بولینگ</div><div class="cmd-line" data-cmd="بسکتبال">بسکتبال</div><div class="cmd-line" data-cmd="فوتبال [1/4]">فوتبال [1/4]</div><div class="cmd-line" data-cmd="کازینو">کازینو</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">👥</span><span class="setting-title">مدیریت گروه</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="تگ ادمین">تگ ادمین</div><div class="cmd-line" data-cmd="تگ اعضا">تگ اعضا</div><div class="cmd-line" data-cmd="سکوت">سکوت</div><div class="cmd-line" data-cmd="حذف سکوت">حذف سکوت</div><div class="cmd-line" data-cmd="لیست سکوت">لیست سکوت</div><div class="cmd-line" data-cmd="پاکسازی لیست سکوت">پاکسازی لیست سکوت</div></div></div>
+    <div class="setting-card"><div class="setting-header"><div class="setting-left"><span class="setting-icon">💬</span><span class="setting-title">کامنت اول</span></div><div class="setting-arrow">▼</div></div><div class="setting-content"><div class="cmd-line" data-cmd="کامنت روشن">کامنت روشن</div><div class="cmd-line" data-cmd="کامنت خاموش">کامنت خاموش</div><div class="cmd-line" data-cmd="متن کامنت [متن]">متن کامنت [متن]</div></div></div>
+  </div>
+
+  <div class="footer">
+    <div class="protocol-line"></div>
+    <div class="protocol-text">• سیستم آنلاین •</div>
+  </div>
+</div>
+
+<script>
+  let audio = null;
+  function clickSound() {
+    try {
+      if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume().then(() => beep());
+      else beep();
+      function beep() {
+        let o = audio.createOscillator();
+        let g = audio.createGain();
+        o.connect(g);
+        g.connect(audio.destination);
+        o.frequency.value = 880;
+        g.gain.value = 0.12;
+        o.start();
+        g.gain.exponentialRampToValueAtTime(0.00001, audio.currentTime + 0.1);
+        o.stop(audio.currentTime + 0.1);
+      }
+    } catch(e) {}
+  }
+
+  function showMsg(m) {
+    let t = document.querySelector('.toast-msg');
+    if(!t) { t = document.createElement('div'); t.className = 'toast-msg'; document.body.appendChild(t); }
+    t.innerText = m;
+    t.style.opacity = '1';
+    setTimeout(() => t.style.opacity = '0', 1000);
+  }
+
+  async function copyCmd(t) {
+    try {
+      await navigator.clipboard.writeText(t);
+      showMsg('✅ متن کپی شد');
+    } catch(e) {
+      try {
+        let ta = document.createElement('textarea');
+        ta.value = t;
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showMsg('✅ متن کپی شد');
+      } catch(f) { showMsg('❌ خطا در کپی'); }
+    }
+  }
+
+  document.querySelectorAll('.cmd-line[data-cmd]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      clickSound();
+      copyCmd(el.getAttribute('data-cmd'));
+    });
+  });
+
+  document.querySelectorAll('.setting-header').forEach(h => {
+    h.addEventListener('click', (e) => {
+      e.stopPropagation();
+      clickSound();
+      let card = h.closest('.setting-card');
+      if(card) card.classList.toggle('active');
+    });
+  });
+
+  let robotDiv = document.getElementById('robotHead');
+  if(robotDiv) {
+    robotDiv.addEventListener('click', (e) => {
+      clickSound();
+      let ring = document.createElement('span');
+      let rect = robotDiv.getBoundingClientRect();
+      let d = Math.max(robotDiv.clientWidth, robotDiv.clientHeight);
+      ring.style.width = ring.style.height = d + 'px';
+      ring.style.left = (e.clientX - rect.left - d/2) + 'px';
+      ring.style.top = (e.clientY - rect.top - d/2) + 'px';
+      ring.classList.add('click-effect');
+      let oldRing = robotDiv.querySelector('.click-effect');
+      if(oldRing) oldRing.remove();
+      robotDiv.appendChild(ring);
+      setTimeout(() => ring.remove(), 600);
+    });
+  }
+</script>
+</body>
+</html>
